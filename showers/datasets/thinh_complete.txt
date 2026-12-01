@@ -1,0 +1,5 @@
+# lighter thinning (THINH 10. 10.), complete:  Daniel's runs with the standard card plus THINH
+# (data/thinh_complete/h5, spreadthinh-*:  9,240 showers, about 100 per energy, including thinh's 922;
+# fewer at the top energies:  82 at 3.27e+10, 42 at 3.76e+10, 16 at 4.33e+10 GeV, 2-3 above).
+# Made by ravelstein 2026-10-28.
+data/thinh_complete/h5/*/spreadthinh-*.h5
