@@ -362,7 +362,7 @@ which accounts for the original assumption that the shower has $u > a$.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_area.pdf}
-  \caption{Detectable area versus shower energy for the parameterized Monte Carlo compared to the analytic model.}
+  \caption{Detectable area versus shower energy for the parameterized Monte Carlo compared to the analytic model ($\Phi_D = 50$).}
   \label{fig:toy_detectable_area}
 \end{figure}
 
@@ -374,32 +374,51 @@ which accounts for the original assumption that the shower has $u > a$.
 \end{figure}
 
 To determine the rate at which the local muon density reaches a detectable threshold, we draw
-showers according the rate power law, and then then choose a random position uniformly within a 1.5
-km by 1.5 km region, representing that lab location, with the shower core at the origin.  Using the
+showers according to the rate power law, and then choose a random position uniformly within a 1.5
+km by 1.5 km region, representing the lab location, with the shower core at the origin.  Using the
 muon lateral profile, we calculate the local muon density at the lab location for the simulated
 event, and compare to the threshold for detectability.  By tracking the fraction of detectable
 events in bins of energy, we are able to reproduce the detectable area versus shower energy as
 predicted by the analytic model (Fig.~\ref{fig:toy_detectable_area}).  The resulting detectable rate
-is presented in Fig.~\ref{fig:toy_detetable_rate_energy} and is in good agreement with the analytic
-solution, as expected, with the parameter model identical to that of the analytic solution.  As we
+is presented in Fig.~\ref{fig:toy_detectable_rate_energy} and is in good agreement with the analytic
+solution, as expected, since its model is identical to the analytic one.  As we
 shall see, however, the numerical model can be extended to understand features of the CORSIKA
 simulation.  The rate as a function of detectable threshold is presented in
-Fig.~\ref{fig:toy_detetable_rate}.
+Fig.~\ref{fig:toy_detectable_rate}.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate.pdf}
-  \caption{Detectable rate, as function of local muon density threshold, from the parameterized Monte Carlo compared to the analytic model.}
+  \caption{Detectable rate, as a function of local muon density threshold, from the parameterized Monte Carlo compared to the analytic model.}
   \label{fig:toy_detectable_rate}
 \end{figure}
 
 \section{CORSIKA Simulation}
+
+We simulate proton showers with CORSIKA, using SIBYLL for high-energy hadronic interactions, the
+U.S.\ standard atmosphere, and an observation level at sea level.  Muons above 0.1~GeV are recorded.
+Using thinning keeps the run time manageable at the cost of each stored muon carrying a weight to
+represent additional muons.  With large thinning, the detectable rate was seen to be overestimated
+due to thinning weights making the local density spuriously large.  The latest samples use lighter
+thinning.  The sample used in this analysis contains 9,175 vertical showers, about 100 at each of 92
+logarithmically spaced energies from $10^{14}$ to $3.3 \times 10^{19}$~eV.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_number.pdf}
   \caption{Muon number per shower from CORSIKA (aaa\_muons).}
   \label{fig:muon_number}
+\end{figure}
+
+The number of muons versus the shower energy is presented in Fig.~\ref{fig:muon_number}. The power
+law fit (linear in log-log) to this distribution is used by the analytic model and the
+parameterized Monte Carlo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/corsika_shower_energy.pdf}
+  \caption{CORSIKA showers weighted to the power-law spectrum.}
+  \label{fig:corsika_weights}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -409,11 +428,111 @@ Fig.~\ref{fig:toy_detetable_rate}.
   \label{fig:corsika_contributing_energies}
 \end{figure}
 
+The CORSIKA showers are weighted (for each energy bin) to the power law, as shown in
+Fig.~\ref{fig:corsika_weights}.
+
+For each shower, the weighted muon counts are binned into 20~m cells out to $\pm 1$~km from the
+core, and into 1~m cells within $\pm 40$~m of the core.  The detectable area $A_{\rm D}$ is the
+total area of cells (fine cells when available or otherwise coarse) whose muon density exceeds
+$\Phi_{\rm D}$.  The detectable rate is the sum, over showers, of the detectable area $A_{\rm D}$
+times the shower's weight converted to a flux ($C \pi w$), as presented in
+Fig.~\ref{fig:corsika_contributing_energies}.  The predictions from the CORSIKA simulation are
+remarkably close to the analytic model considering the simplicity of the latter.  Notably, the
+CORSIKA simulation has a higher rate due (likely due to fluctuations in the muon number from
+higher-rate lower energy showers) and a non-physical kink in distribution at $E=10^{18}~\rm eV$
+(likely where the detectable radius is at the transition fine to coarse binning).  It is also
+possible that the latest CORSIKA sample continues to overestimate the rate due to thinning.
+
+\section{Expected Performance of a Local Phone Network}
+
+In this section, we present the expected performance of a local phone network using the results from the analytic model.
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_50.pdf}
+  \caption{TODO.  Fired phones in one window, a shower at $\Phi_D$ against background alone (tagging\_analytic).}
+  \label{fig:tagging_phones_50}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_taggers_50.pdf}
+  \caption{TODO.  Fired taggers in one window, a shower at $\Phi_D$ against background alone (tagging\_analytic).}
+  \label{fig:tagging_taggers_50}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_per_year_50.pdf}
+  \caption{TODO.  Phones alone, untagged:  counts per year against the fired phones required (tagging\_analytic).}
+  \label{fig:tagging_phones_per_year_50}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_taggers_per_year_50.pdf}
+  \caption{TODO.  Taggers:  shower and combinatoric tags per year against the fired taggers required;  the operating point marked (tagging\_analytic).}
+  \label{fig:tagging_taggers_per_year_50}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_at_tags_50.pdf}
+  \caption{TODO.  Phones read out at the tags:  counts per year against the fired phones required (tagging\_analytic).}
+  \label{fig:tagging_phones_at_tags_50}
+\end{figure}
 
 
 
 
-\section{Projections}
+\appendix
+\section{Effect of Earth's Curvature}
+
+Our earth has atmosphere of height $h$ and radius $R$.  An incident
+cosmic ray primary has some impact parameter $b$, which is the same
+whether measured at TOA or on the ground.  At TOA we have incident
+angle $\theta_h$ and:
+$$\sin \theta_h = \frac{b}{R+h}$$
+while at ground we have incident angle $\theta_g$ and:
+$$\sin \theta_g = \frac{b}{R}$$
+so that:
+\begin{equation}
+(R+h) \sin \theta_h = R \sin \theta_g
+\end{equation}
+The Jacobian:
+$$\frac{d\Omega_h}{d\Omega_g} = \left( \frac{R}{R+h} \right)^2 \frac{\cos \theta_g}{\sqrt{1 - \left( \frac{R}{R+h} \right)^2 \sin^2\theta_g}}$$
+and the resulting incident flat-surface differential flux (now accounting for earth's shape) is:
+$$F = C \, \pi \, J, \quad C = 0.92$$
+for TOA at $h=100~\rm km$ and earth radius $R=6371~\rm km$.
+
+\clearpage
+\section{Analysis tables}
+
+Written by the analysis notebooks (analysis/tex/).
+
+\begin{table}[htbp]
+  \centering
+  \input{../analysis/tex/model.tex}
+  \caption{Model parameters, from model.yaml and nmuons.yaml (full\_analytic).}
+  \label{tab:model}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \input{../analysis/tex/tagging_summary_50.tex}
+  \caption{TODO.  Tagging at threshold:  the operating point, phones read out at the tags, and the significance
+    of the summed excess (tagging\_analytic).}
+  \label{tab:tagging_summary}
+\end{table}
+
+
+
+
+
+
+
+\section{Projections (OBSOLETE)}
 \begin{itemize}
 
 \item The cosmic ray background is 170 muons per second per m$^2$.  If
@@ -455,93 +574,8 @@ muons / m$^2$ & showers per year \\
 
 
 
-\appendix
-\section{Effect of Earth's Curvature}
-
-Our earth has atmosphere of height $h$ and radius $R$.  An incident
-cosmic ray primary has some impact parameter $b$, which is the same
-whether measured at TOA or on the ground.  At TOA we have incident
-angle $\theta_h$ and:
-$$\sin \theta_h = \frac{b}{R+h}$$
-while at ground we have incident angle $\theta_g$ and:
-$$\sin \theta_g = \frac{b}{R}$$
-so that:
-\begin{equation}
-(R+h) \sin \theta_h = R \sin \theta_g
-\end{equation}
-The Jacobian:
-$$\frac{d\Omega_h}{d\Omega_g} = \left( \frac{R}{R+h} \right)^2 \frac{\cos \theta_g}{\sqrt{1 - \left( \frac{R}{R+h} \right)^2 \sin^2\theta_g}}$$
-and the resulting incident flat-surface differential flux (now accounting for earth's shape) is:
-$$F = C \, \pi \, J, \quad C = 0.92$$
-for TOA at $h=100~\rm km$ and earth radius $R=6371~\rm km$.
-
 
 \clearpage
-\section{Analysis tables}
-
-Written by the analysis notebooks (analysis/tex/).
-
-\begin{table}[htbp]
-  \centering
-  \input{../analysis/tex/model.tex}
-  \caption{Model parameters, from model.yaml and nmuons.yaml (full\_analytic).}
-  \label{tab:model}
-\end{table}
-
-\begin{table}[htbp]
-  \centering
-  \input{../analysis/tex/tagging_summary_50.tex}
-  \caption{TODO.  Tagging at threshold:  the operating point, phones read out at the tags, and the significance
-    of the summed excess (tagging\_analytic).}
-  \label{tab:tagging_summary}
-\end{table}
-
-\clearpage
-\section{Analysis figures}
-
-Stubs:  each figure from the analysis notebooks not yet in the text.
-
-
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_50.pdf}
-  \caption{TODO.  Fired phones in one window, a shower at $\Phi_D$ against background alone (tagging\_analytic).}
-  \label{fig:tagging_phones_50}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_taggers_50.pdf}
-  \caption{TODO.  Fired taggers in one window, a shower at $\Phi_D$ against background alone (tagging\_analytic).}
-  \label{fig:tagging_taggers_50}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_per_year_50.pdf}
-  \caption{TODO.  Phones alone, untagged:  counts per year against the fired phones required (tagging\_analytic).}
-  \label{fig:tagging_phones_per_year_50}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_taggers_per_year_50.pdf}
-  \caption{TODO.  Taggers:  shower and combinatoric tags per year against the fired taggers required;  the operating point marked (tagging\_analytic).}
-  \label{fig:tagging_taggers_per_year_50}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_at_tags_50.pdf}
-  \caption{TODO.  Phones read out at the tags:  counts per year against the fired phones required (tagging\_analytic).}
-  \label{fig:tagging_phones_at_tags_50}
-\end{figure}
-
-
-
-
-
 \section{Introduction}
 
 
