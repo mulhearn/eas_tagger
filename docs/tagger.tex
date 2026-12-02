@@ -25,13 +25,13 @@
 
 We compare a fully analytic model, a numerical model, and a CORSIKA simulation.
 
-\section{Analytic Model}
+\section{Analytic Model of Extensive Air Showers}
 
-In this section, we present a simple analytic model of EAS shower detection and compare to the
-parameter assumptions to the CRDB, Gaissnew, and CORSIKA simulation.  Using the analytic model, we
+In this section, we present a simple analytic model of EAS detection and compare to the
+parameter assumptions to the CRDB, Gaisser, and CORSIKA simulation.  Using the analytic model, we
 predict the rate at which the local muon density exceeds a detectable threshold.
 
-\subsection{Differential Intensity of Extensive Air Showers}
+\subsection{Differential Intensity}
 
 \begin{figure}[htbp]
     \centering
@@ -92,13 +92,13 @@ easily from Fig.~\ref{fig:cridi}.  First note that:
 $$E \; \left. \frac{dJ}{dE} \right|_\epsilon = \alpha$$
 so we can read off $\alpha$ as the value of the $y$-axis for energy $E=\epsilon$.
 For example, taking $\epsilon=10^9~\rm GeV$ we have
-$$\alpha=10^{-11} \; \frac{1}{\rm m^2 \; sr \; s}$$
+$$\alpha=3 \times 10^{-12} \; \frac{1}{\rm m^2 \; sr \; s}$$
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.6\textwidth]{../analysis/pdf/analytic_spectrum.pdf}
-  \caption{Power-law spectrum as used in the analytic model ($\epsilon=TODO$ $\alpha=TODO$ and
-    $\gamma=TODO$) compared to the the CRDB data.}
+  \caption{Power-law spectrum as used in the analytic model ($\epsilon=10^{18}$~eV, $\alpha=3 \times 10^{-12}~{\rm m^{-2} \, sr^{-1} \, s^{-1}}$ and
+    $\gamma=3$) compared to the CRDB data.}
   \label{fig:analytic_spectrum}
 \end{figure}
 
@@ -120,9 +120,9 @@ has several useful properties when plotted versus energy in a log-log scale (as 
 \item The parameter $\alpha$ can be estimated from the $y$-axis value for $E=\epsilon$.
 \item The parameter $\gamma$ can be estimated from the slope.
 \end{itemize}
-A comparision of the power law, with parameters chosen for this analytic treatment,  to CRDB data is presented in Fig.~\ref{fig:analytic_spectrum}.
+A comparison of the power law, with parameters chosen for this analytic treatment,  to CRDB data is presented in Fig.~\ref{fig:analytic_spectrum}.
 
-\subsection{Incident Cosmic Ray Flux}
+\subsection{Incident Flux}
 
 If we approximate the earth as an infinite plane and project the flux of incident cosmic ray
 particles to the surface of the earth without any attenuation or scattering, we obtain
@@ -134,26 +134,26 @@ that $J$ is independent of direction.  Computing the integral we find that:
 \begin{equation}
 F = C \pi J
 \end{equation}
-or equivently:
+or equivalently:
 \begin{equation}
 \frac{dF}{dE} = C \pi \frac{dJ}{dE}
 \end{equation}
 where $C=1$ for the flat-surface approximation made here.  The effect of the Earth's curvature is
-considered in the Appendix, where it shown that $C=0.92$.
+considered in the Appendix, where it is shown that $C=0.92$.
 
-\subsection{Local Muon Density from Extensive Air Showers}
+\subsection{Local Muon Density}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.6\textwidth]{../analysis/pdf/analytic_muon_number.pdf}
-  \caption{Muon number power law assumed in the analytic model ($\epsilon=TODO$, $\beta=TODO$,
-    $\eta=TODO$ ) compared to CORSIKA simulation.}
+  \caption{Muon number power law assumed in the analytic model ($\epsilon=10^{18}$~eV, $\beta=7.36 \times 10^{6}$,
+    $\eta=0.933$) compared to CORSIKA simulation.}
   \label{fig:analytic_muon_number}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering \includegraphics[width=0.9\textwidth]{figs/eas.png}
-    \caption{Extensive air showers, from Chapter 16 of ``Gaissner Cosmic Rays and Particle
+    \caption{Extensive air showers, from Chapter 16 of ``Gaisser Cosmic Rays and Particle
       Physics''}
     \label{fig:eas}
 \end{figure}
@@ -171,10 +171,10 @@ As shown in Fig.~\ref{fig:analytic_muon_number}, the number of muons $N$ produce
 N(E) = \beta \left( \frac{E}{\epsilon} \right)^{\eta}
 \end{equation}
 However, the muon lateral profile, shown in Fig.~\ref{fig:eas}, is not so simple.  Nonetheless, for
-a fully analytic treatment, we assume that the lateral density profile given by an exponential decay:
+a fully analytic treatment, we assume that the lateral density profile is given by an exponential decay:
 $$\Phi(r) = \Phi(0) \exp(-r / \lambda)$$
 where $\lambda$ is the length scale of the muon lateral profile.  This is the weakest assumption of
-the anlytic model, but it does reasonable well if we choose a length scale appropriate for the core
+the analytic model, but it does reasonably well if we choose a length scale appropriate for the core
 of the shower.  From Fig.~\ref{fig:eas} we choose $\lambda = 100~\rm m$ and $\lambda = 200~\rm m$ as
 benchmarks.
 
@@ -194,12 +194,12 @@ density falls to $\Phi$:
 r(\Phi) = -\lambda \ln \left( \frac{2 \pi \lambda^2 \Phi}{N(E)} \right)
 \end{equation}
 
-\subsection{Detectable rate of Extensive Air Showers}
+\subsection{Detectable Rate}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_detectable_radius.pdf}
-  \caption{Detectable radius in the analytic model (with $\lambda=TODO$) versus shower energy for
+  \caption{Detectable radius in the analytic model (with $\lambda=100$~m) versus shower energy for
     thresholds of 20 and $50~{\rm muons} / {\rm m^2}$.}
   \label{fig:analytic_detectable_radius}
 \end{figure}
@@ -223,7 +223,7 @@ intensity is given by
 $$ \frac{dJ}{dE} = \frac{\alpha}{\epsilon} \left( \frac{E}{\epsilon} \right)^{-\gamma} $$
 and the angle-integrated differential flux:
 $$ \frac{dF}{dE} = C \; \pi \; \frac{dJ}{dE} $$
-where we can set $C=1$ for the flat earth appoximation and $C=0.92$ if we account for the earths
+where we can set $C=1$ for the flat earth approximation and $C=0.92$ if we account for the Earth's
 curvature.
 
 Equation TODO implies that the area $A_{\rm D}$ over which there is a detectable muon flux is given by:
@@ -252,19 +252,19 @@ which is only valid for $E > \kappa \epsilon$ (which you can verify is equivalen
 
 We are interested in the quantity:
 \begin{equation}
-\frac{dN}{dE dt} = \frac{dF}{dE} \; A_{\rm D}(E) = (0.92) \pi \frac{dJ}{dE} A_{\rm D}(E)
+\frac{dN}{dE dt} = \frac{dF}{dE} \; A_{\rm D}(E) = C \pi \frac{dJ}{dE} A_{\rm D}(E)
 \end{equation}
-Plugging in the results below we obtain:
+Plugging in the results above we obtain:
 \begin{equation}
-\frac{dN}{dE \, dt} = (0.92) \frac{\alpha}{\epsilon} \, (\pi \lambda \eta)^2 \, \left( \frac{E}{\epsilon}\right)^{-\gamma}
+\frac{dN}{dE \, dt} = C \frac{\alpha}{\epsilon} \, (\pi \lambda \eta)^2 \, \left( \frac{E}{\epsilon}\right)^{-\gamma}
 \left( \ln \frac{E}{\kappa \epsilon}\right)^2
 \end{equation}
 which we can integrate from $E=\kappa \epsilon$ to $\infty$ and obtain our main result:
 \begin{equation}
-  \frac{dN}{dt} = (0.92) \alpha \, (\pi \lambda \eta)^2 \kappa^{1-\gamma} \,
+  \frac{dN}{dt} = C \alpha \, (\pi \lambda \eta)^2 \kappa^{1-\gamma} \,
   \frac{2}{(\gamma - 1)^3}
 \end{equation}
-The prediction of the analytic model are presented in Fig.~\ref{fig:analytic_rate}.
+The predictions of the analytic model are presented in Fig.~\ref{fig:analytic_rate}.
 
 
 \newpage
@@ -355,13 +355,29 @@ After generating $N$ such showers, each should have a weight:
 $$w = \frac{1}{N} \, J(a) = \frac{1}{N} \, \frac{\alpha}{\gamma-1} \, \exp\left( (1-\gamma) \, a \, \right)$$
 which accounts for the original assumption that the shower has $u > a$.
 
-
+\subsection{Local Muon Density}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate.pdf}
-  \caption{TODO.  Detectable rate from the toy Monte Carlo against the closed form (shower\_toy).}
+  \caption{TODO.  Detectable rate from the parameterized Monte Carlo against the closed form (shower\_toy).}
   \label{fig:toy_detectable_rate}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_area.pdf}
+  \caption{TODO.  Detectable area against energy from the parameterized Monte Carlo against $\pi r_D^2$, $\Phi_D = 50$ (shower\_toy).}
+  \label{fig:toy_detectable_area}
+\end{figure}
+
+\subsection{Detectable Rate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate_energy.pdf}
+  \caption{TODO.  Contributing energies from the parameterized Monte Carlo against the analytic model, as Fig.~\ref{fig:analytic_rate} (shower\_toy).}
+  \label{fig:toy_detectable_rate_energy}
 \end{figure}
 
 
@@ -432,7 +448,7 @@ muons / m$^2$ & showers per year \\
 
 Our earth has atmosphere of height $h$ and radius $R$.  An incident
 cosmic ray primary has some impact parameter $b$, which is the same
-whethere measured at TOA or on the ground.  At TOA we have incident
+whether measured at TOA or on the ground.  At TOA we have incident
 angle $\theta_h$ and:
 $$\sin \theta_h = \frac{b}{R+h}$$
 while at ground we have incident angle $\theta_g$ and:
@@ -444,7 +460,7 @@ so that:
 The Jacobian:
 $$\frac{d\Omega_h}{d\Omega_g} = \left( \frac{R}{R+h} \right)^2 \frac{\cos \theta_g}{\sqrt{1 - \left( \frac{R}{R+h} \right)^2 \sin^2\theta_g}}$$
 and the resulting incident flat-surface differential flux (now accounting for earth's shape) is:
-$$F = 0.92 \, \pi \, J $$
+$$F = C \, \pi \, J, \quad C = 0.92$$
 for TOA at $h=100~\rm km$ and earth radius $R=6371~\rm km$.
 
 
@@ -523,19 +539,11 @@ Stubs:  each figure from the analysis notebooks not yet in the text.
 \section{Introduction}
 
 
-
-\begin{figure}[htbp]
-    \centering \includegraphics[width=0.9\textwidth]{figs/eas.png}
-    \caption{Extensive air showers, from Chapter 16 of ``Gaissner Cosmic Rays and Particle
-      Physics''}
-    \label{fig:eas}
-\end{figure}
-
 \begin{itemize}
  \item Using rates from CRDB.
- \item Using Whitesons formula for the number of muons:
+ \item Using Whiteson's formula for the number of muons:
 $$N_{\mu} = 0.028 (E / 1~{\rm GeV})^{0.93}$$ Note that for $E=10^{19}~\rm
-   eV$, this formular predicts $5\times10^7$ in good agreement with
+   eV$, this formula predicts $5\times10^7$ in good agreement with
    LHS of Fig.~\ref{fig:eas}
  \item Muons have typical lateral extent of $\lambda$ greater than Moliere radius.  Assuming:
 $$\rho(r) = \frac{N}{2\pi\lambda^2} \ \exp(-x/\lambda)$$
