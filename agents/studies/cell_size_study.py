@@ -7,7 +7,7 @@ per bin of the detectable radius r = sqrt(A_fine / pi), each cell size's area ov
 
 From showers/, on the quick set (2026-10-23:  the basis for asking Daniel for a larger fine region):
 
-    python ../agents/studies/cell_size_study.py $(sed -e 's/#.*//' datasets/finecore_small.txt | grep .)
+    python ../agents/studies/cell_size_study.py $(sed -e 's/#.*//' ../agents/studies/finecore_small.txt | grep .)
 
 The per-shower areas are kept in cell_size_study.feather, next to this script (not in git).
 """

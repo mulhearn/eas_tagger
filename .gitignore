@@ -1,4 +1,5 @@
 *.pdf
+!analysis/pdf/*.pdf
 *.aux
 *.log
 __pycache__
@@ -6,4 +7,3 @@ __pycache__
 .ipynb_checkpoints/
 showers/data/
 *.feather
-analysis/tex/*.tex
