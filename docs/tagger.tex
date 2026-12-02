@@ -320,8 +320,8 @@ expect that our results will be accurate.
 \begin{figure}[htbp]
   \centering
   \begin{tabular}{cc}
-    \includegraphics[width=0.5\textwidth]{../analysis/pdf/shower_energy_sim.pdf} &
-    \includegraphics[width=0.5\textwidth]{../analysis/pdf/inclusive_shower_rate.pdf} \\
+    \includegraphics[width=0.47\textwidth]{../analysis/pdf/shower_energy_sim.pdf} &
+    \includegraphics[width=0.47\textwidth]{../analysis/pdf/inclusive_shower_rate.pdf} \\
     (a) & (b) \\
   \end{tabular}
   \caption{Simulated shower energy distribution (a) compared to two
@@ -443,46 +443,103 @@ higher-rate lower energy showers) and a non-physical kink in distribution at $E=
 (likely where the detectable radius is at the transition fine to coarse binning).  It is also
 possible that the latest CORSIKA sample continues to overestimate the rate due to thinning.
 
+\newpage
+
 \section{Expected Performance of a Local Phone Network}
 
-In this section, we present the expected performance of a local phone network using the results from the analytic model.
+\begin{table}[htbp]
+  \centering
+  \input{../analysis/tex/model.tex}
+  \caption{Model parameters, from model.yaml and nmuons.yaml (full\_analytic).}
+  \label{tab:model}
+\end{table}
 
+In this section, we present the expected performance of a local phone network using the results from
+the analytic model.  For the network response, we use a simple and conservative model which assumes
+that each of the $11.6$ showers per year above threshold (Fig.~\ref{fig:analytic_rate}) arrives
+with local muon density exactly $\Phi_{\rm D} = 50~{\rm m^{-2}}$.  We compare the expected
+signal from these showers to the combinatoric background from cosmic ray muons.  The model and
+device parameters are summarized in Table~\ref{tab:model}.
+
+The muon flux at sea level is $\Phi_\mu = 170~{\rm m^{-2}\,s^{-1}}$.  The expected number of muons arriving
+during a time interval $\tau$ for a device with area $A$ is given by:
+$$\nu_{\rm BKG} = A \Phi_\mu \tau$$
+During a shower with muon density $\Phi_{\rm D}$ the expected number of muons from the shower is:
+$$\nu_{\rm SHOWER} = A \Phi_{\rm D}$$
+Assuming Poisson statistics, a device registers at least one hit from background alone with probability
+$$p_{\rm BKG} = 1 - \exp(-\nu_{\rm BKG})$$
+and during a shower (including background) with probability
+$$p_{\rm SIG} = 1 - \exp(-\nu_{\rm SHOWER} - \nu_{\rm BKG})$$
+For $N$ devices, the number that fire follows the binomial distribution.  Phones are read out in
+fixed windows of length $\tau$.  Taggers instead trigger whenever $m$ of them fire within any
+interval $\tau$ (a sliding window).  Each background hit, arriving at total rate $N_{\rm T} r_{\rm T}$
+with $r_{\rm T} = A_{\rm T} \Phi_\mu$ per tagger, starts a combinatoric tag if at least $m - 1$ of the
+other taggers fire within the following $\tau$:
+$$R_{\rm comb}(m) = N_{\rm T} \, r_{\rm T} \; P\left(k \ge m - 1 \,;\, N_{\rm T} - 1,\, p_{\rm BKG}\right)$$
+where $P(k \ge m-1; n, p)$ is the binomial probability of at least $m-1$ successes in $n$ trials.
+
+For $N_{\rm P} = 1000$ phones of $A_{\rm P} = 2\times10^{-5}~{\rm m^2}$ read out in fixed windows of
+$0.1~{\rm s}$, a shower fires $1.3$ phones on average, against $0.34$ from background alone
+(Fig.~\ref{fig:tagging_phones_50}).  Over a year there are $3\times10^8$ windows, so background
+coincidences outnumber showers at every multiplicity (Fig.~\ref{fig:tagging_phones_per_year_50}):
+the phones cannot find the showers on their own.
+
+For our pilot study, a small network of dedicated detectors supplies an external tag, which
+dramatically reduces combinatoric background, so that lower energy showers are detectable.
+With $N_{\rm T} = 10$ taggers of $0.014~{\rm m^2}$, a shower fires each tagger with probability
+$0.50$, while each sees background at $2.4~{\rm Hz}$, so a chance coincidence within $1~\mu{\rm s}$
+is rare (Fig.~\ref{fig:tagging_taggers_50}).  Requiring at least three fired taggers in a sliding
+$1~\mu{\rm s}$ window keeps $11.0$ of the $11.6$ showers per year, with $0.15$ combinatoric tags per
+year (Fig.~\ref{fig:tagging_taggers_per_year_50}).
+
+To observe a signal in the phone network, we consider only phone data coincident with a tag.  Summed
+over the year's tags, the phones record $11.0$ hits from showers on top of $3.8$ expected from
+background (Fig.~\ref{fig:tagging_phones_at_tags_50}).  A typical year then observes $15$ fired
+phones against $3.8$ expected from background alone, a significance of $4.3\sigma$
+(Table~\ref{tab:tagging_summary}).
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_50.pdf}
-  \caption{TODO.  Fired phones in one window, a shower at $\Phi_D$ against background alone (tagging\_analytic).}
+  \caption{Fired phones in one $0.1$~s window:  a shower at $\Phi_D$ (plus background) against background alone.}
   \label{fig:tagging_phones_50}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_taggers_50.pdf}
-  \caption{TODO.  Fired taggers in one window, a shower at $\Phi_D$ against background alone (tagging\_analytic).}
+  \caption{Fired taggers in one $1~\mu$s window:  a shower at $\Phi_D$ (plus background) against background alone.}
   \label{fig:tagging_taggers_50}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_per_year_50.pdf}
-  \caption{TODO.  Phones alone, untagged:  counts per year against the fired phones required (tagging\_analytic).}
+  \caption{Phones alone:  showers and background coincidences per year with at least $m$ fired phones.}
   \label{fig:tagging_phones_per_year_50}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_taggers_per_year_50.pdf}
-  \caption{TODO.  Taggers:  shower and combinatoric tags per year against the fired taggers required;  the operating point marked (tagging\_analytic).}
+  \caption{Taggers:  shower and combinatoric tags per year with at least $m$ fired taggers;  the operating point $m = 3$ marked.}
   \label{fig:tagging_taggers_per_year_50}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/tagging_phones_at_tags_50.pdf}
-  \caption{TODO.  Phones read out at the tags:  counts per year against the fired phones required (tagging\_analytic).}
+  \caption{Phones read out at the tags:  tags per year with at least $j$ fired phones, showers against background.}
   \label{fig:tagging_phones_at_tags_50}
 \end{figure}
 
+\begin{table}[htbp]
+  \centering
+  \input{../analysis/tex/tagging_summary_50.tex}
+  \caption{Tagging at threshold:  the operating point, phones read out at the tags, and the significance
+    of the summed excess (tagging\_analytic).}
+  \label{tab:tagging_summary}
+\end{table}
 
 
 
@@ -506,25 +563,6 @@ and the resulting incident flat-surface differential flux (now accounting for ea
 $$F = C \, \pi \, J, \quad C = 0.92$$
 for TOA at $h=100~\rm km$ and earth radius $R=6371~\rm km$.
 
-\clearpage
-\section{Analysis tables}
-
-Written by the analysis notebooks (analysis/tex/).
-
-\begin{table}[htbp]
-  \centering
-  \input{../analysis/tex/model.tex}
-  \caption{Model parameters, from model.yaml and nmuons.yaml (full\_analytic).}
-  \label{tab:model}
-\end{table}
-
-\begin{table}[htbp]
-  \centering
-  \input{../analysis/tex/tagging_summary_50.tex}
-  \caption{TODO.  Tagging at threshold:  the operating point, phones read out at the tags, and the significance
-    of the summed excess (tagging\_analytic).}
-  \label{tab:tagging_summary}
-\end{table}
 
 
 
@@ -532,75 +570,7 @@ Written by the analysis notebooks (analysis/tex/).
 
 
 
-\section{Projections (OBSOLETE)}
-\begin{itemize}
-
-\item The cosmic ray background is 170 muons per second per m$^2$.  If
-  phones integrate 1 s, that amounts to 170 muons per m$^2$ of muon
-  flux, which any signal must overcome.
-
-\item We could try to directly reduce this background, e.g. by siting
-  the pilot study underground.
-
-\item We could improve the timing resolution of the phones.  At 1/10 s
-  the background density becomes 17 muons per m$^2$, and at 1/100 s, 1.7
-  muons per m$^2$.
-
-\item If our tagger is set to trigger at muon flux higher than the background flux, we can reliably get a signal that exceeds background.  But our sample size is limited by the rate at which EAS cause showers.  For example (with $\lambda=200 m)$\\[4pt]
-\begin{tabular}{ll}
-muons / m$^2$ & showers per year \\
-340 & 0.02 \\
-100 & 0.4 \\
-50  & 2.0 \\
-20  & 14 \\
-10  & 63 \\
-5   & 282 \\
-\end{tabular}
-
-\item We could add sites or years to improve these statistics, but
-  rejecting background seems more promising to me.
-
-\item Almost certainly we can get a factor of 1/10 reduction, with
-  limited additional deadtime, by using an external trigger.  Perhaps
-  even we can do this on the phone, with a better designed pipeline.
-
-\item Getting a factor of 1/100th might be possible with external
-  trigger, but deadtime is likely becoming significant (50\% assuming
-  readout is ~ 10 ms).
-
-\item 1/10 time resolution plus overburden 1/10 gets us to 1.7 muons / m$^2$, and 282 events per year well exceeding this...
-
-\end{itemize}
 
 
-
-
-\clearpage
-\section{Introduction}
-
-
-\begin{itemize}
- \item Using rates from CRDB.
- \item Using Whiteson's formula for the number of muons:
-$$N_{\mu} = 0.028 (E / 1~{\rm GeV})^{0.93}$$ Note that for $E=10^{19}~\rm
-   eV$, this formula predicts $5\times10^7$ in good agreement with
-   LHS of Fig.~\ref{fig:eas}
- \item Muons have typical lateral extent of $\lambda$ greater than Moliere radius.  Assuming:
-$$\rho(r) = \frac{N}{2\pi\lambda^2} \ \exp(-x/\lambda)$$
-then $\lambda=220$ puts $\rho(1 {\rm km}) = 2 / \rm m^2$ as in figure.
-
- \item Aim for $E \ge 10^{18}~\rm eV$.
-
- \item Expected rate is:
-$$ R = \frac{1}{\rm km^2 \, day \, sr} \, \pi (\pi \lambda^2) = 0.44 \, / \, \rm day$$
- \item Total muons:
-   $$N_\mu = 6.6 \times 10^6$$
- \item And density at center:
-   $$\rho(0) = \frac{N_\mu}{2 \pi \lambda^2} = 21 /~\rm m^2$$
- \item $A\epsilon = 2\times 10^{-5}$, for 1000 phones:  $0.02~\rm m^2$
- \item Muons hits in phone per shower:  $0.42$ per shower.
- \item Expect a phone hit coincident with tagger more than once per week.
- \item Taggers of size $0.1 m^2$ should be well suited.
-\end{itemize}
 
 \end{document}
