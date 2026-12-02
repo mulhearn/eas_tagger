@@ -32,6 +32,7 @@ parameter assumptions to the CRDB, Gaisser, and CORSIKA simulation.  Using the a
 predict the rate at which the local muon density exceeds a detectable threshold.
 
 \subsection{Differential Intensity}
+\label{sec:intensity}
 
 \begin{figure}[htbp]
     \centering
@@ -191,6 +192,7 @@ and
 This is invertible to find an equation for the radius at which the
 density falls to $\Phi$:
 \begin{equation}
+\label{eqn:rphi}
 r(\Phi) = -\lambda \ln \left( \frac{2 \pi \lambda^2 \Phi}{N(E)} \right)
 \end{equation}
 
@@ -218,7 +220,7 @@ on average.  So for $N_{\rm P}=1000$, we have:
 \Phi_{\rm D} = \frac{1}{A_{\rm eff}~N_{\rm P} } = 50~{\rm muons} / {\rm m^2}
 \end{equation}
 
-Section TODO showed that the incident flux of cosmic rays follows a power law, and the differential
+Section~\ref{sec:intensity} showed that the incident flux of cosmic rays follows a power law, and the differential
 intensity is given by
 $$ \frac{dJ}{dE} = \frac{\alpha}{\epsilon} \left( \frac{E}{\epsilon} \right)^{-\gamma} $$
 and the angle-integrated differential flux:
@@ -226,7 +228,7 @@ $$ \frac{dF}{dE} = C \; \pi \; \frac{dJ}{dE} $$
 where we can set $C=1$ for the flat earth approximation and $C=0.92$ if we account for the Earth's
 curvature.
 
-Equation TODO implies that the area $A_{\rm D}$ over which there is a detectable muon flux is given by:
+Equation~\ref{eqn:rphi} implies that the area $A_{\rm D}$ over which there is a detectable muon flux is given by:
 $$A_{\rm D}(E) = \pi \lambda^2 \; \left( \ln \frac{2 \pi \lambda^2 \Phi_{\rm D}}{N(E)} \right)^2$$
 which is only valid ($A_{\rm D} > 0$) when:
 $$\Phi(0) = \frac{N(E)}{2\pi\lambda^2} > \Phi_D$$
@@ -355,46 +357,56 @@ After generating $N$ such showers, each should have a weight:
 $$w = \frac{1}{N} \, J(a) = \frac{1}{N} \, \frac{\alpha}{\gamma-1} \, \exp\left( (1-\gamma) \, a \, \right)$$
 which accounts for the original assumption that the shower has $u > a$.
 
-\subsection{Local Muon Density}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate.pdf}
-  \caption{TODO.  Detectable rate from the parameterized Monte Carlo against the closed form (shower\_toy).}
-  \label{fig:toy_detectable_rate}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_area.pdf}
-  \caption{TODO.  Detectable area against energy from the parameterized Monte Carlo against $\pi r_D^2$, $\Phi_D = 50$ (shower\_toy).}
-  \label{fig:toy_detectable_area}
-\end{figure}
-
 \subsection{Detectable Rate}
 
 \begin{figure}[htbp]
   \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_area.pdf}
+  \caption{Detectable area versus shower energy for the parameterized Monte Carlo compared to the analytic model.}
+  \label{fig:toy_detectable_area}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate_energy.pdf}
-  \caption{TODO.  Contributing energies from the parameterized Monte Carlo against the analytic model, as Fig.~\ref{fig:analytic_rate} (shower\_toy).}
+  \caption{Contributing energies from the parameterized Monte Carlo compared to the analytic model (Fig.~\ref{fig:analytic_rate}).}
   \label{fig:toy_detectable_rate_energy}
 \end{figure}
 
+To determine the rate at which the local muon density reaches a detectable threshold, we draw
+showers according the rate power law, and then then choose a random position uniformly within a 1.5
+km by 1.5 km region, representing that lab location, with the shower core at the origin.  Using the
+muon lateral profile, we calculate the local muon density at the lab location for the simulated
+event, and compare to the threshold for detectability.  By tracking the fraction of detectable
+events in bins of energy, we are able to reproduce the detectable area versus shower energy as
+predicted by the analytic model (Fig.~\ref{fig:toy_detectable_area}).  The resulting detectable rate
+is presented in Fig.~\ref{fig:toy_detetable_rate_energy} and is in good agreement with the analytic
+solution, as expected, with the parameter model identical to that of the analytic solution.  As we
+shall see, however, the numerical model can be extended to understand features of the CORSIKA
+simulation.  The rate as a function of detectable threshold is presented in
+Fig.~\ref{fig:toy_detetable_rate}.
 
-
-\newpage
-
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate.pdf}
+  \caption{Detectable rate, as function of local muon density threshold, from the parameterized Monte Carlo compared to the analytic model.}
+  \label{fig:toy_detectable_rate}
+\end{figure}
 
 \section{CORSIKA Simulation}
-
-
-
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_number.pdf}
-  \caption{TODO.  Muon number per shower from CORSIKA (aaa\_muons).}
+  \caption{Muon number per shower from CORSIKA (aaa\_muons).}
   \label{fig:muon_number}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/corsika_contributing_energies.pdf}
+  \caption{Contributing shower energies at $\Phi_D = 50$, CORSIKA against the analytic model (corsika\_rate).}
+  \label{fig:corsika_contributing_energies}
 \end{figure}
 
 
@@ -490,12 +502,6 @@ Written by the analysis notebooks (analysis/tex/).
 Stubs:  each figure from the analysis notebooks not yet in the text.
 
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/corsika_contributing_energies.pdf}
-  \caption{TODO.  Contributing shower energies at $\Phi_D = 50$, CORSIKA against the analytic model (corsika\_rate).}
-  \label{fig:corsika_contributing_energies}
-\end{figure}
 
 \begin{figure}[htbp]
   \centering
