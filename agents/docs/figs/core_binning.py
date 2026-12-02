@@ -44,17 +44,17 @@ b.add_patch(Rectangle((-HFINE / NFINE, -HFINE / NFINE), 2 * HFINE / NFINE, 2 * H
 lines(b, [0], color=COARSE, lw=1, ls="--", zorder=4)          # the 20 m edges through the core
 b.plot(0, 0, "r+", ms=10, mew=2, zorder=5)
 frame(b, (-5, 5), (-5, 5), f"(b) proposed, at the core")
-note(b, 0, -4.4, "one cell centred on the core")
+note(b, 0, -4.4, "One cell centred on the core")
 
 # (d) the edge, proposed: 81 cells over +-40 m end on the coarse edge
 fine(d, NFINE, HFINE)
 lines(d, COARSE_EDGES, color=COARSE, lw=1.5, zorder=5)
 frame(d, (34, 46), (-6, 6), "(c) proposed, at the edge")
-note(d, 40, 4.6, "fine edge = 20 m edge")
+note(d, 40, 4.6, "Fine edge = 20 m edge")
 d.set_xticks([35, 40, 45]); a.set_xticks([-50, -25, 0, 25, 50])
 
-fig.text(0.5, 0.01, "red +: shower core;  black: 20 m cell edges (dashed: through the core);\n"
-         "grey: fine cells;  blue: edge of the fine region", ha="center", fontsize=8)
+fig.text(0.5, 0.01, "Red +: shower core;  black: 20 m cell edges (dashed: through the core);\n"
+         "Grey: fine cells;  blue: edge of the fine region", ha="center", fontsize=8)
 plt.tight_layout(rect=(0, 0.09, 1, 1))
 plt.savefig(__file__.replace(".py", ".pdf"))
 print("wrote", __file__.replace(".py", ".pdf"))

@@ -23,7 +23,7 @@ Run by `make` in this order (alphabetical), each from its own directory:
 | `analysis/aaa_muons.ipynb` | Muon number per shower from CORSIKA, and the power-law fit N(E) = beta (E / epsilon)^eta;  writes `nmuons.yaml`, which `model.py` reads, so it runs first. |
 | `analysis/corsika_rate.ipynb` | The detectable shower rate from the CORSIKA showers' detectable areas, against the analytic model;  the contributing energies. |
 | `analysis/full_analytic.ipynb` | The analytic model:  spectrum against the measured data (`crdb_spectrum.yaml`), muon number against CORSIKA, the exponential lateral profile, the detectable radius and rate;  writes `tex/model.tex`. |
-| `analysis/shower_toy.ipynb` | A toy Monte Carlo of the detectable rate, against the closed form. |
+| `analysis/shower_toy.ipynb` | The parameterized Monte Carlo ("the toy") of the detectable rate:  detectable area per energy, contributing energies and rate, against the analytic model. |
 | `analysis/tagging_analytic.ipynb` | Tagging with exact binomial probabilities:  phones alone, taggers, phones read out at the tags, and the significance;  writes `tex/tagging_summary_50.tex`. |
 | `showers/corsika_showers.ipynb` | Sanity checks of the shower table (no saved figures). |
 
@@ -59,5 +59,5 @@ needs only LaTeX.
 | N(E) fit (beta, eta) | `aaa_muons` |
 | Detectable rate, CORSIKA | `corsika_rate` |
 | Detectable rate, analytic (closed form and numerical) | `full_analytic` |
-| Detectable rate, toy Monte Carlo | `shower_toy` |
+| Detectable rate, parameterized MC | `shower_toy` |
 | Tags, combinatoric tags, phones at the tags, significance | `tagging_analytic` (`tex/tagging_summary_50.tex`) |
