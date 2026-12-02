@@ -21,7 +21,17 @@
 
 \maketitle
 
-\section{Differential Intensity of Extensive Air Showers}
+\section{Introduction}
+
+We compare a fully analytic model, a numerical model, and a CORSIKA simulation.
+
+\section{Analytic Model}
+
+In this section, we present a simple analytic model of EAS shower detection and compare to the
+parameter assumptions to the CRDB, Gaissnew, and CORSIKA simulation.  Using the analytic model, we
+predict the rate at which the local muon density exceeds a detectable threshold.
+
+\subsection{Differential Intensity of Extensive Air Showers}
 
 \begin{figure}[htbp]
     \centering
@@ -30,6 +40,7 @@
       by the Cosmic Ray Database (CRDB).}
     \label{fig:cridi}
 \end{figure}
+
 
 \noindent
 The differential\footnote{Take care that some sources use J for this
@@ -63,15 +74,13 @@ which we can write as:
 \label{eqn:eje}
 E \; \frac{dJ}{dE} = (\gamma - 1) \; J(E)
 \end{equation}
-which shows that the $y$-axis in Fig.~\ref{fig:cridi} is proportional
-to the integrated rate above, as indicated by the labeled gray bands.
-For example, there are:
+This shows that the $y$-axis in Fig.~\ref{fig:cridi} is proportional to the integrated rate above,
+as indicated by the labeled gray bands.  For example, there are:
 $$24 \cdot 60 \cdot 60 \sim 10^5$$
 seconds per day, so the once-per-day band appears at:
 $$E \; \frac{dJ}{dE} = 10^{-5} \; \frac{1}{\rm m^2 \; sr \; s}$$
-Just take care, when interpreting these bands as integrated rates,
-that the factor of $\gamma - 1$ has been neglected, so the actual
-rates are about one half that indicated.
+Just take care, when interpreting these bands as integrated rates, that the factor of $\gamma - 1$
+has been neglected, so the actual rates are about one half that indicated.
 
 Equation~\ref{eqn:je} also implies that:
 \begin{equation}
@@ -84,33 +93,187 @@ $$E \; \left. \frac{dJ}{dE} \right|_\epsilon = \alpha$$
 so we can read off $\alpha$ as the value of the $y$-axis for energy $E=\epsilon$.
 For example, taking $\epsilon=10^9~\rm GeV$ we have
 $$\alpha=10^{-11} \; \frac{1}{\rm m^2 \; sr \; s}$$
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{../analysis/pdf/analytic_spectrum.pdf}
+  \caption{Power-law spectrum as used in the analytic model ($\epsilon=TODO$ $\alpha=TODO$ and
+    $\gamma=TODO$) compared to the the CRDB data.}
+  \label{fig:analytic_spectrum}
+\end{figure}
+
 Next, taking the log of both sides of Equation~\ref{eqn:eje-power} yields:
 \begin{equation}
  \label{eqn:eje-slope}
  \ln \left( E \frac{dJ}{dE} \right) = \ln(\alpha) + (1-\gamma) \ln \left( \frac{E}{\epsilon} \right)
 \end{equation}
-which shows that the power law is consistent with the linear
-relationship revealed in the log-log plot of Fig.~\ref{fig:cridi}.
-The $y$-axis drops by two orders of magnitude for every one order of
-magnitude increase of the $x$-axis, from which we read off:
+which is the familiar result that reveals a power law as a linear relationship in a log-log plot.
+The $y$-axis drops by two orders of magnitude for every one order of magnitude increase of the
+$x$-axis, from which we read off:
 $$ 1 - \gamma = -2 \implies \gamma = 3$$
 To recap, the quantity
 $$E \frac{dJ}{dE},$$
-has several useful properties when plotted versus energy in a log-log scale, as in Fig.~\ref{fig:cridi}:
+has several useful properties when plotted versus energy in a log-log scale (as in Fig.~\ref{fig:cridi}):
 \begin{itemize}
 \item The $y$-axis is proportional to integrated rate above $E$.
 \item The log-log plot is linear for a power-law.
 \item The parameter $\alpha$ can be estimated from the $y$-axis value for $E=\epsilon$.
 \item The parameter $\gamma$ can be estimated from the slope.
 \end{itemize}
-The extent to which Fig.~\ref{fig:cridi} is linear is a visual
-indication of the accuracy of the power law.  We further improve the
-accuracy of the power-law model by selecting parameters near the
-region of interest.
+A comparision of the power law, with parameters chosen for this analytic treatment,  to CRDB data is presented in Fig.~\ref{fig:analytic_spectrum}.
 
-\section{Dimensionless Log-Energy Units}
+\subsection{Incident Cosmic Ray Flux}
 
-For computational work across many orders of magnitude in energy it is
+If we approximate the earth as an infinite plane and project the flux of incident cosmic ray
+particles to the surface of the earth without any attenuation or scattering, we obtain
+the flat-surface differential flux as:
+$$F = \int  J \cos \theta d\Omega = 2\pi J \int_0^{\pi/2} \cos\theta \, \sin\theta \, d\theta$$
+Note that we integrate only over the upper hemisphere, and have included
+a factor of $\cos\theta$ for a flat horizontal surface, using the fact
+that $J$ is independent of direction.  Computing the integral we find that:
+\begin{equation}
+F = C \pi J
+\end{equation}
+or equivently:
+\begin{equation}
+\frac{dF}{dE} = C \pi \frac{dJ}{dE}
+\end{equation}
+where $C=1$ for the flat-surface approximation made here.  The effect of the Earth's curvature is
+considered in the Appendix, where it shown that $C=0.92$.
+
+\subsection{Local Muon Density from Extensive Air Showers}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{../analysis/pdf/analytic_muon_number.pdf}
+  \caption{Muon number power law assumed in the analytic model ($\epsilon=TODO$, $\beta=TODO$,
+    $\eta=TODO$ ) compared to CORSIKA simulation.}
+  \label{fig:analytic_muon_number}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering \includegraphics[width=0.9\textwidth]{figs/eas.png}
+    \caption{Extensive air showers, from Chapter 16 of ``Gaissner Cosmic Rays and Particle
+      Physics''}
+    \label{fig:eas}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_lateral_profile.pdf}
+  \caption{Exponential lateral profile assumed by the analytic model, for two benchmarks:
+    $\lambda=100~\rm m$ and $\lambda=200~\rm m$.}
+  \label{fig:analytic_lateral_profile}
+\end{figure}
+
+As shown in Fig.~\ref{fig:analytic_muon_number}, the number of muons $N$ produced by a shower of energy $E$ follows a power law:
+\begin{equation}
+N(E) = \beta \left( \frac{E}{\epsilon} \right)^{\eta}
+\end{equation}
+However, the muon lateral profile, shown in Fig.~\ref{fig:eas}, is not so simple.  Nonetheless, for
+a fully analytic treatment, we assume that the lateral density profile given by an exponential decay:
+$$\Phi(r) = \Phi(0) \exp(-r / \lambda)$$
+where $\lambda$ is the length scale of the muon lateral profile.  This is the weakest assumption of
+the anlytic model, but it does reasonable well if we choose a length scale appropriate for the core
+of the shower.  From Fig.~\ref{fig:eas} we choose $\lambda = 100~\rm m$ and $\lambda = 200~\rm m$ as
+benchmarks.
+
+The condition:
+$$\int_0^\infty \; \Phi(r) \, 2 \pi r \, dr = N$$
+implies that:
+\begin{equation}
+\Phi(0) = \frac{N(E)}{2 \pi \lambda^2}
+\end{equation}
+and
+\begin{equation}
+\Phi(r) =  \frac{N(E)}{2 \pi \lambda^2} \; \exp(-r / \lambda)
+\end{equation}
+This is invertible to find an equation for the radius at which the
+density falls to $\Phi$:
+\begin{equation}
+r(\Phi) = -\lambda \ln \left( \frac{2 \pi \lambda^2 \Phi}{N(E)} \right)
+\end{equation}
+
+\subsection{Detectable rate of Extensive Air Showers}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_detectable_radius.pdf}
+  \caption{Detectable radius in the analytic model (with $\lambda=TODO$) versus shower energy for
+    thresholds of 20 and $50~{\rm muons} / {\rm m^2}$.}
+  \label{fig:analytic_detectable_radius}
+\end{figure}
+
+\noindent
+A critical consideration for the feasibility of studying extensive air
+showers in the lab, using a local network of cell phones, is the rate
+of extensive air showers which cause the muon flux in the lab to reach
+or exceed a level detectable by the phone network.  A typical phone
+has an area times efficiency of
+$$A_{\rm eff} = 2 \times 10^{-5}~\rm m^2$$
+We define a detectable muon flux $\Phi_D$ as the density at which a
+network of $N_{\rm P}$ phones is expected to register at least one hit
+on average.  So for $N_{\rm P}=1000$, we have:
+\begin{equation}
+\Phi_{\rm D} = \frac{1}{A_{\rm eff}~N_{\rm P} } = 50~{\rm muons} / {\rm m^2}
+\end{equation}
+
+Section TODO showed that the incident flux of cosmic rays follows a power law, and the differential
+intensity is given by
+$$ \frac{dJ}{dE} = \frac{\alpha}{\epsilon} \left( \frac{E}{\epsilon} \right)^{-\gamma} $$
+and the angle-integrated differential flux:
+$$ \frac{dF}{dE} = C \; \pi \; \frac{dJ}{dE} $$
+where we can set $C=1$ for the flat earth appoximation and $C=0.92$ if we account for the earths
+curvature.
+
+Equation TODO implies that the area $A_{\rm D}$ over which there is a detectable muon flux is given by:
+$$A_{\rm D}(E) = \pi \lambda^2 \; \left( \ln \frac{2 \pi \lambda^2 \Phi_{\rm D}}{N(E)} \right)^2$$
+which is only valid ($A_{\rm D} > 0$) when:
+$$\Phi(0) = \frac{N(E)}{2\pi\lambda^2} > \Phi_D$$
+which sets a minimum energy, as we shall see.  Using the power law, note that:
+$$\frac{N(E)}{\Phi_{\rm D} \, 2\pi\lambda^2}
+= \frac{\beta}{\Phi_{\rm D} \, 2\pi\lambda^2} \left( \frac{E}{\epsilon}\right)^{\eta} = \left( \frac{E}{\kappa \epsilon}\right)^{\eta}$$
+where
+\begin{equation}
+\kappa = \left( \frac{\Phi_{\rm D} 2 \pi \lambda^2}{\beta}\right)^{1/\eta}
+\end{equation}
+and so:
+\begin{equation}
+A_{\rm D}(E) = \pi \lambda^2 \eta^2 \; \left( \ln \frac{E}{\kappa \epsilon} \right)^2
+\end{equation}
+which is only valid for $E > \kappa \epsilon$ (which you can verify is equivalent to requiring that $\Phi(0) > \Phi_{\rm D}$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_rate.pdf}
+  \caption{Detectable rate prediction from the analytic model.}
+  \label{fig:analytic_rate}
+\end{figure}
+
+We are interested in the quantity:
+\begin{equation}
+\frac{dN}{dE dt} = \frac{dF}{dE} \; A_{\rm D}(E) = (0.92) \pi \frac{dJ}{dE} A_{\rm D}(E)
+\end{equation}
+Plugging in the results below we obtain:
+\begin{equation}
+\frac{dN}{dE \, dt} = (0.92) \frac{\alpha}{\epsilon} \, (\pi \lambda \eta)^2 \, \left( \frac{E}{\epsilon}\right)^{-\gamma}
+\left( \ln \frac{E}{\kappa \epsilon}\right)^2
+\end{equation}
+which we can integrate from $E=\kappa \epsilon$ to $\infty$ and obtain our main result:
+\begin{equation}
+  \frac{dN}{dt} = (0.92) \alpha \, (\pi \lambda \eta)^2 \kappa^{1-\gamma} \,
+  \frac{2}{(\gamma - 1)^3}
+\end{equation}
+The prediction of the analytic model are presented in Fig.~\ref{fig:analytic_rate}.
+
+
+\newpage
+
+\section{Numerical Model}
+
+\subsection{Dimensionless Log-Energy Units}
+
+For numerical work across many orders of magnitude in energy it is
 helpful to define and work with the dimensionless log-energy variable:
 \begin{equation}
   \label{eqn:defu}
@@ -142,18 +305,15 @@ Direct integration of Equation~\ref{eqn:djdu} gives:
 \end{equation}
 which we could also obtain by substituting Equation~\ref{eqn:djdu-edjde} into Equation~\ref{eqn:je}.
 
-\section{Shower Energy generation}
+\subsection{Shower Energy generation}
 
-The power-law is a convenient model for both the analytic calculations
-that follow and for toy Monte Carlo shower generation which is used to
-validate our results.  The power law is only approximate, or,
-equivalently, the parameters of the power law vary with shower energy.
-However, our results below include an estimate for a minimum
-detectable shower energy, and we expect that only a narrow energy
-region above this minimum will contribute significantly to our
-experimental rate.  As long as the parameters for the power law are
-taken for the energy range appropriate for our experiment, we expect
-that our results will be accurate.
+The power law is a convenient model for both the analytic calculation of the preceding section and
+for Monte Carlo shower generation which follows.  The power law is only approximate, or,
+equivalently, the parameters of the power law vary with shower energy.  However, our results below
+include an estimate for a minimum detectable shower energy, and we expect that only a narrow energy
+region above this minimum will contribute significantly to our experimental rate.  As long as the
+parameters for the power law are taken for the energy range appropriate for our experiment, we
+expect that our results will be accurate.
 
 \begin{figure}[htbp]
   \centering
@@ -196,118 +356,33 @@ $$w = \frac{1}{N} \, J(a) = \frac{1}{N} \, \frac{\alpha}{\gamma-1} \, \exp\left(
 which accounts for the original assumption that the shower has $u > a$.
 
 
-\section{Incident Cosmic Ray Flux}
 
-Next we calcualte the flux of incident cosmic ray particles when
-projected (without any attenuation or scattering) to the surface of
-the earth.  We approximate the earth as an infinite plane (appropriate
-for our thin atmosphere, as we shall see) and calculate the
-flat-surface differential flux as:
-$$F = \int  J \cos \theta d\Omega = 2\pi J \int_0^{\pi/2} \cos\theta \, \sin\theta \, d\theta$$
-where we integrate only over the upper hemisphere, have included
-a factor of $\cos\theta$ for a flat horizontal surface, and used the fact
-that $J$ is independent of direction.  Computing the integral we find that:
-\begin{equation}
-F = C \pi J
-\end{equation}
-or equivently:
-\begin{equation}
-\frac{dF}{dE} = C \pi \frac{dJ}{dE}
-\end{equation}
-where $C=1$ for the flat-surface approximation made here.  The effect
-of the Earth's curvature is considered in the Appendix, where it shown
-that $C=0.92$.
-
-\section{Local Muon Density from Extensive Air Showers}
-
-The number of muons $N$ produced by a shower of energy $E$ follows a power law:
-\begin{equation}
-N(E) = \beta \left( \frac{E}{\epsilon} \right)^{\eta}
-\end{equation}
-Suppose that these $N$ muons have lateral density profile given by:
-$$\Phi(r) = \Phi(0) \exp(-r / \lambda)$$
-where $\lambda$ is the length scale of the muon lateral profile.  The condition:
-$$\int_0^\infty \; \Phi(r) \, 2 \pi r \, dr = N$$
-implies that:
-\begin{equation}
-\Phi(0) = \frac{N(E)}{2 \pi \lambda^2}
-\end{equation}
-and
-\begin{equation}
-\Phi(r) =  \frac{N(E)}{2 \pi \lambda^2} \; \exp(-r / \lambda)
-\end{equation}
-This is invertible to find an equation for the radius at which the
-density falls to $\Phi$:
-\begin{equation}
-r(\Phi) = -\lambda \ln \left( \frac{2 \pi \lambda^2 \Phi}{N(E)} \right)
-\end{equation}
-
-%(TODO: comparison of the toy muon model with simulated EAS events)
-%prelim/nmuon.pdf
-%\begin{figure}[htbp]
-%  \centering
-%  \includegraphics[width=0.9\textwidth]{prelim/nmuon.pdf}\\
-%  \includegraphics[width=0.9\textwidth]{prelim/lateral.pdf}
-%    \caption{Preliminary comparison of muon model.}Incident differential intens    \label{fig:cridi}
-%\end{figure}
-
-\section{Local Muon Flux from Extensive Air Showers}
-
-A critical consideration for the feasibility of studying extensive air
-showers in the lab, using a local network of cell phones, is the rate
-of extensive air showers which cause the muon flux in the lab to reach
-or exceed a level detectable by the phone network.  A typical phone
-has an area times efficiency of
-$$A_{\rm eff} = 2 \times 10^{-5}~\rm m^2$$
-We define a detectable muon flux $\Phi_D$ as the density at which a
-network of $N_{\rm P}$ phones is expected to register at least one hit
-on average.  So for $N_{\rm P}=1000$, we have:
-\begin{equation}
-\Phi_{\rm D} = \frac{1}{A_{\rm eff}~N_{\rm P} } = 50~{\rm muons} / {\rm m^2}
-\end{equation}
-
-
-We saw in the preceding section that the incident flux of cosmic rays
-follows a power law, and the differential intensity is given by
-$$ \frac{dJ}{dE} = \frac{\alpha}{\epsilon} \left( \frac{E}{\epsilon} \right)^{-\gamma} $$
-and the angle-integrated differential flux:
-$$ \frac{dF}{dE} = 0.92 \; \pi \; \frac{dJ}{dE} $$
-where we can set 0.92 to one if we want to approximate the earth as an
-infinite plane.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate.pdf}
+  \caption{TODO.  Detectable rate from the toy Monte Carlo against the closed form (shower\_toy).}
+  \label{fig:toy_detectable_rate}
+\end{figure}
 
 
 
-which means the area $A_{\rm D}$ over which there is a detectable muon flux is given by:
-$$A_{\rm D}(E) = \pi \lambda^2 \; \left( \ln \frac{2 \pi \lambda^2 \Phi_{\rm D}}{N(E)} \right)^2$$
-which is only valid ($A_{\rm D} > 0$) when:
-$$\Phi(0) = \frac{N(E)}{2\pi\lambda^2} > \Phi_D$$
-which sets a minimum energy, as we shall see.  Using the power law, note that:
-$$\frac{N(E)}{\Phi_{\rm D} \, 2\pi\lambda^2}
-= \frac{\beta}{\Phi_{\rm D} \, 2\pi\lambda^2} \left( \frac{E}{\epsilon}\right)^{\eta} = \left( \frac{E}{\kappa \epsilon}\right)^{\eta}$$
-where
-\begin{equation}
-\kappa = \left( \frac{\Phi_{\rm D} 2 \pi \lambda^2}{\beta}\right)^{1/\eta}
-\end{equation}
-and so:
-\begin{equation}
-A_{\rm D}(E) = \pi \lambda^2 \eta^2 \; \left( \ln \frac{E}{\kappa \epsilon} \right)^2
-\end{equation}
-which is only valid for $E > \kappa \epsilon$ (which you can verify is equivalent to requiring that $\Phi(0) > \Phi_{\rm D}$).
+\newpage
 
-We are interested in the quantity:
-\begin{equation}
-\frac{dN}{dE dt} = \frac{dF}{dE} \; A_{\rm D}(E) = (0.92) \pi \frac{dJ}{dE} A_{\rm D}(E)
-\end{equation}
-Plugging in the results below we obtain:
-\begin{equation}
-\frac{dN}{dE \, dt} = (0.92) \frac{\alpha}{\epsilon} \, (\pi \lambda \eta)^2 \, \left( \frac{E}{\epsilon}\right)^{-\gamma}
-\left( \ln \frac{E}{\kappa \epsilon}\right)^2
-\end{equation}
-which we can integrate from $E=\kappa \epsilon$ to $\infty$ and obtain our main result:
-\begin{equation}
-  \frac{dN}{dt} = (0.92) \alpha \, (\pi \lambda \eta)^2 \kappa^{1-\gamma} \,
-  \frac{2}{(\gamma - 1)^3}
-\end{equation}
+
+\section{CORSIKA Simulation}
+
+
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_number.pdf}
+  \caption{TODO.  Muon number per shower from CORSIKA (aaa\_muons).}
+  \label{fig:muon_number}
+\end{figure}
+
+
+
 
 
 \section{Projections}
@@ -398,54 +473,6 @@ Written by the analysis notebooks (analysis/tex/).
 
 Stubs:  each figure from the analysis notebooks not yet in the text.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_number.pdf}
-  \caption{TODO.  Muon number per shower from CORSIKA (aaa\_muons).}
-  \label{fig:muon_number}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_spectrum.pdf}
-  \caption{TODO.  Spectrum in the analytic model against the data (full\_analytic).}
-  \label{fig:analytic_spectrum}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_muon_number.pdf}
-  \caption{TODO.  Muon number in the analytic model against CORSIKA (full\_analytic).}
-  \label{fig:analytic_muon_number}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_lateral_profile.pdf}
-  \caption{TODO.  Exponential lateral profile (full\_analytic).}
-  \label{fig:analytic_lateral_profile}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_detectable_radius.pdf}
-  \caption{TODO.  Detectable radius (full\_analytic).}
-  \label{fig:analytic_detectable_radius}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_rate.pdf}
-  \caption{TODO.  Detectable rate in the analytic model (full\_analytic).}
-  \label{fig:analytic_rate}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/toy_detectable_rate.pdf}
-  \caption{TODO.  Detectable rate from the toy Monte Carlo against the closed form (shower\_toy).}
-  \label{fig:toy_detectable_rate}
-\end{figure}
 
 \begin{figure}[htbp]
   \centering
@@ -498,9 +525,9 @@ Stubs:  each figure from the analysis notebooks not yet in the text.
 
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figs/eas.png}
-    \caption{Extensive air showers, from Chapter 16 of ``Gaissner Cosmic Rays and Particle Physics''}
+    \centering \includegraphics[width=0.9\textwidth]{figs/eas.png}
+    \caption{Extensive air showers, from Chapter 16 of ``Gaissner Cosmic Rays and Particle
+      Physics''}
     \label{fig:eas}
 \end{figure}
 
