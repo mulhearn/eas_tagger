@@ -1,4 +1,4 @@
-"""Parameters of the analytic model, read from model.yaml (N(E) from nmuons.yaml)."""
+"""Parameters of the analytic model, read from model.yaml (the muon model from muons.yaml)."""
 from pathlib import Path
 import yaml
 
@@ -18,9 +18,10 @@ def load(path=Path(__file__).with_name("model.yaml")):
 
 par = load()
 alpha, gamma, epsilon = par["alpha"], par["gamma"], par["epsilon"]
-mu = load(Path(__file__).with_name("nmuons.yaml"))
+mu = load(Path(__file__).with_name("muons.yaml"))
 beta, eta = mu["beta"], mu["eta"]
-lmbda = par["lambda"]          # lambda is a Python keyword
+sigma_a, sigma_b = mu["sigma_a"], mu["sigma_b"]   # N fluctuations, the standard deviation of N / N(E):  sigma_a + sigma_b ln(E / epsilon)
+lmbda, xi = mu["lambda"], mu["xi"]   # the stretched exponential lateral profile (lambda is a Python keyword)
 C = par["C"]
 phi_D = par["phi_D"]
 mu_flux = par["mu_flux"]

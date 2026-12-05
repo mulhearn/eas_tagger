@@ -27,10 +27,11 @@ number of muons CORSIKA actually stored in the cell (small n_stored means a nois
 python/read_muons_h5.py prints the contents of one file.
 
 The combine.py utility produces tables with one row per shower:
-energy and geometry, muon number, the detectable areas above 20 and 50 muons/m^2 (`a_det20_m2`,
-`a_det50_m2`:  the area of the cells above threshold, fine cells inside the fine region, coarse cells
-outside it), the same from the fine cells alone (`a_det20_fine_only_m2`, `a_det50_fine_only_m2`, at most the
-fine region's 6,400 m^2), and the median number of stored muons per fine cell (`fine_nstored_median`).
+energy and geometry, muon number, the muons in 28 rings about the core (RING_EDGES in combine.py:  a 0-2 m
+disk, then 10 log rings per decade to 1000 m;  fine cells inside +-40 m, coarse cells outside, each cell shared
+among the rings by area):  the density `rho_k` (muons/m^2, the thinning-weight sum over the ring's area) and the
+number of muons stored `n_stored_k`, and the median number of stored muons per fine cell (`fine_nstored_median`).
+The showers are vertical, so the rings lose nothing;  they average out the counting noise of single cells.
 
 datasets:  thinh_complete (9,175 showers, about 100 per energy step, 1e14 to 3.3e19 eV;  lighter thinning:
            THINH 10. 10. added to the card), from Daniel's corsika-spreadthinh.tgz;  the archive's five steps

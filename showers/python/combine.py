@@ -68,44 +68,77 @@ def event_record(hf):
     }
 
 
-def analyze_grid(hf):
-    """Detectable areas and a thinning diagnostic for the single shower in an open h5py.File.
+# rings about the core:  a 0-2 m disk, then 10 log rings per decade to the grid's edge (+-1000 m)
+RING_EDGES = np.concatenate([[0.0], 2 * 10**(np.arange(28) / 10)])
+RING_EDGES[-1] = 1000.0                       # 2 10^2.7 = 1002:  the grid ends at +-1000 m
+SUB = 0.25                                    # m, the largest sub-cell
+_share = {}                                   # (edges, keep) -> share of each cell's count in each ring
 
-    a_det<rho>_m2:  the area of the cells with density above rho (muons / m^2), where the shower's core
-    can land and leave a fixed point above that density.  Fine cells (grid_fine) inside the fine region,
-    coarse cells (grid) outside it.
-    a_det<rho>_fine_only_m2:  the fine cells alone, nothing from the coarse grid (at most the fine region's area).
+def shares(edges, keep):
+    """Share of each cell (ix, iy) of a grid with these edges in each ring, for the cells keep(x0, x1, y0, y1):
+    the cell split evenly into sub-cells (SUB m or finer), each sub-cell in the ring holding its centre."""
+    key = (tuple(edges), keep.__name__)
+    if key not in _share:
+        d = edges[1] - edges[0]
+        s = int(np.ceil(d / SUB))             # s x s sub-cells per cell
+        u = (np.arange(s) + 0.5) / s * d      # sub-cell centres, from the cell's low edge
+        n = len(edges) - 1
+        out = np.zeros((n, n, len(RING_EDGES) - 1))
+        for ix in range(n):
+            for iy in range(n):
+                x0, y0 = edges[ix], edges[iy]
+                if not keep(x0, x0 + d, y0, y0 + d):
+                    continue
+                r = np.hypot(*np.meshgrid(x0 + u, y0 + u)).ravel()
+                k = np.searchsorted(RING_EDGES, r, side="right") - 1
+                k = k[k < len(RING_EDGES) - 1]
+                out[ix, iy] = np.bincount(k, minlength=len(RING_EDGES) - 1) / s**2
+        _share[key] = out
+    return _share[key]
+
+def inside(x0, x1, y0, y1):
+    """Every fine cell."""
+    return True
+
+def outside(x0, x1, y0, y1):
+    """A coarse cell outside the fine region (+-40 m)."""
+    return not (x0 >= -40 - 1e-6 and x1 <= 40 + 1e-6 and y0 >= -40 - 1e-6 and y1 <= 40 + 1e-6)
+
+def analyze_grid(hf):
+    """Muons in rings about the core (RING_EDGES), and a thinning diagnostic, for the single shower in an open
+    h5py.File.  Fine cells inside the fine region (+-40 m), coarse cells outside it.
+
+    rho_<k>:  the muon density in ring k (muons / m^2):  the thinning-weight sum over the ring's area.
+    n_stored_<k>:  the number of muons CORSIKA stored in ring k (the weight sum is rho_<k> times the ring's area).
     fine_nstored_median:  the median number of stored muons per fine cell, empty cells included."""
     if "grid_fine" not in hf:
         sys.exit(f"ERROR:  no fine grid (grid_fine) in {hf.filename}")
     coarse_edges = np.asarray(hf.attrs["bin_edges_m"], dtype=float)
     fine_edges = np.asarray(hf.attrs["fine_bin_edges_m"], dtype=float)
-    coarse_m = float(hf.attrs["cell_width_m"])
-    fine_m = float(fine_edges[1] - fine_edges[0])
-    coarse = hf["grid"][:]
+    assert np.isclose(fine_edges[0], -40) and np.isclose(fine_edges[-1], 40)
     fine = hf["grid_fine"][:]
 
-    # the coarse cells lo..hi-1 (in x and in y) lie under the fine region;  its edges fall on coarse cell edges
-    lo = np.searchsorted(coarse_edges, fine_edges[0] - 1e-6)
-    hi = np.searchsorted(coarse_edges, fine_edges[-1] - 1e-6)
-    assert np.isclose(coarse_edges[lo], fine_edges[0]) and np.isclose(coarse_edges[hi], fine_edges[-1])
-    under_fine = (coarse["ix"] >= lo) & (coarse["ix"] < hi) & (coarse["iy"] >= lo) & (coarse["iy"] < hi)
-    outside = ~under_fine
-
-    rho_coarse = coarse["density_per_m2"].astype(float)
-    rho_fine = fine["density_per_m2"].astype(float)
-    a20_fine_only = np.sum(rho_fine > 20) * fine_m**2
-    a50_fine_only = np.sum(rho_fine > 50) * fine_m**2
-    a20 = a20_fine_only + np.sum((rho_coarse > 20) & outside) * coarse_m**2
-    a50 = a50_fine_only + np.sum((rho_coarse > 50) & outside) * coarse_m**2
+    # each cell's count and stored muons shared out over the rings;  the fine grid's muons are in the coarse grid
+    # too, so the coarse cells under the fine region are left out
+    muons = np.zeros(len(RING_EDGES) - 1)
+    stored = np.zeros(len(RING_EDGES) - 1)
+    for grid, edges, keep in ((fine, fine_edges, inside), (hf["grid"][:], coarse_edges, outside)):
+        sh = shares(edges, keep)[grid["ix"], grid["iy"]]
+        muons += np.sum(grid["count"].astype(float)[:, None] * sh, axis=0)
+        stored += np.sum(grid["n_stored"].astype(float)[:, None] * sh, axis=0)
+    area = np.pi * (RING_EDGES[1:]**2 - RING_EDGES[:-1]**2)
 
     # the fine grid lists occupied cells only:  the empty ones count as zero stored muons
     n_cells = (len(fine_edges) - 1)**2
     n_stored = np.concatenate([fine["n_stored"], np.zeros(n_cells - len(fine))])
 
-    return {"a_det20_m2": float(a20), "a_det50_m2": float(a50),
-            "a_det20_fine_only_m2": float(a20_fine_only), "a_det50_fine_only_m2": float(a50_fine_only),
-            "fine_nstored_median": float(np.median(n_stored))}
+    out = {}
+    for k in range(len(area)):
+        out[f"rho_{k}"] = float(muons[k] / area[k])
+    for k in range(len(area)):
+        out[f"n_stored_{k}"] = float(stored[k])
+    out["fine_nstored_median"] = float(np.median(n_stored))
+    return out
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -5,10 +5,7 @@ epsilon: 1.0e+18    # eV
 alpha: 3.0e-12      # 1 / (m^2 sr s)
 gamma: 3.0
 
-# N(E) = beta (E / epsilon)^eta:  beta and eta in nmuons.yaml (written by aaa_muons)
-
-# rho(r) = N exp(-r / lambda) / (2 pi lambda^2)
-lambda: 100.0       # m
+# the muon model (N(E), its fluctuations, the stretched exponential lateral profile):  muons.yaml (written by aaa_muons)
 
 # dF/dE = C pi dJ/dE  (C:  Earth's curvature)
 C: 0.92

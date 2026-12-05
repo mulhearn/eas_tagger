@@ -23,15 +23,13 @@
 
 \section{Introduction}
 
-We compare a fully analytic model, a numerical model, and a CORSIKA simulation.
+We compare a fully analytic model, a numerical model, and a CORSIKA simulation.  In this section, we
+present a simple analytic model of EAS detection and compare to the parameter assumptions to the
+CRDB, Gaisser, and CORSIKA simulation.  Using the analytic model, we predict the rate at which the
+local muon density exceeds a detectable threshold.
 
-\section{Analytic Model of Extensive Air Showers}
+\section{Incident Flux of Extensive Air Showers}
 
-In this section, we present a simple analytic model of EAS detection and compare to the
-parameter assumptions to the CRDB, Gaisser, and CORSIKA simulation.  Using the analytic model, we
-predict the rate at which the local muon density exceeds a detectable threshold.
-
-\subsection{Differential Intensity}
 \label{sec:intensity}
 
 \begin{figure}[htbp]
@@ -41,7 +39,6 @@ predict the rate at which the local muon density exceeds a detectable threshold.
       by the Cosmic Ray Database (CRDB).}
     \label{fig:cridi}
 \end{figure}
-
 
 \noindent
 The differential\footnote{Take care that some sources use J for this
@@ -123,8 +120,6 @@ has several useful properties when plotted versus energy in a log-log scale (as 
 \end{itemize}
 A comparison of the power law, with parameters chosen for this analytic treatment,  to CRDB data is presented in Fig.~\ref{fig:analytic_spectrum}.
 
-\subsection{Incident Flux}
-
 If we approximate the earth as an infinite plane and project the flux of incident cosmic ray
 particles to the surface of the earth without any attenuation or scattering, we obtain
 the flat-surface differential flux as:
@@ -142,15 +137,35 @@ or equivalently:
 where $C=1$ for the flat-surface approximation made here.  The effect of the Earth's curvature is
 considered in the Appendix, where it is shown that $C=0.92$.
 
-\subsection{Local Muon Density}
+\section{Shower Muons}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.6\textwidth]{../analysis/pdf/analytic_muon_number.pdf}
-  \caption{Muon number power law assumed in the analytic model ($\epsilon=10^{18}$~eV, $\beta=7.36 \times 10^{6}$,
-    $\eta=0.933$) compared to CORSIKA simulation.}
-  \label{fig:analytic_muon_number}
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_number.pdf}
+  \caption{Muon number per shower from CORSIKA (aaa\_muons).}
+  \label{fig:muon_number}
 \end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_sigma.pdf}
+  \caption{Standard deviation of $N_\mu / N(E)$ in half-decade bins, with the fit
+    $\sigma = \sigma_a + \sigma_b \ln(E/\epsilon)$ (aaa\_muons).}
+  \label{fig:muon_sigma}
+\end{figure}
+
+The mean number of muons $N$ produced by a shower of energy $E$ follows a power law:
+\begin{equation}
+N(E) = \beta \left( \frac{E}{\epsilon} \right)^{\eta}
+\end{equation}
+Fluctuations about $N(E)$ are much larger than Poisson statistics due to the shower cascade.  The
+standard deviation of $N_\mu / N(E)$ is parameterized as
+\begin{equation}
+\sigma(E) = \sigma_a + \sigma_b \ln \left( \frac{E}{\epsilon} \right)
+\end{equation}
+Fits for the power law and fractional standard deviation for the muon number are presented in
+Fig.~\ref{fig:muon_number} and \ref{fig:muon_sigma}.
 
 \begin{figure}[htbp]
     \centering \includegraphics[width=0.9\textwidth]{figs/eas.png}
@@ -161,47 +176,46 @@ considered in the Appendix, where it is shown that $C=0.92$.
 
 \begin{figure}[htbp]
   \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_lateral.pdf}
+  \caption{Muon lateral distribution $\rho/N$ from CORSIKA (median and 16--84\%) at four energies, with the
+    stretched exponential fit ($\lambda$, $\xi$);  below, the ratio to the fit (aaa\_muons).}
+  \label{fig:muon_lateral}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_lateral_profile.pdf}
-  \caption{Exponential lateral profile assumed by the analytic model, for two benchmarks:
-    $\lambda=100~\rm m$ and $\lambda=200~\rm m$.}
+  \caption{Stretched exponential lateral profile of the analytic model ($\lambda$, $\xi$ from the CORSIKA fit) at four
+    energies.}
   \label{fig:analytic_lateral_profile}
 \end{figure}
 
-As shown in Fig.~\ref{fig:analytic_muon_number}, the number of muons $N$ produced by a shower of energy $E$ follows a power law:
+The muon lateral distribution, of muons as reported by Gaisser is shown in Fig.~\ref{fig:eas}.  We
+found that lateral distribution from a CORSIKA simulation is well described by a stretched
+exponential parameterization
 \begin{equation}
-N(E) = \beta \left( \frac{E}{\epsilon} \right)^{\eta}
+\Phi(r) = \Phi(0) \exp\left(-(r / \lambda)^{2/\xi}\right)
 \end{equation}
-However, the muon lateral profile, shown in Fig.~\ref{fig:eas}, is not so simple.  Nonetheless, for
-a fully analytic treatment, we assume that the lateral density profile is given by an exponential decay:
-$$\Phi(r) = \Phi(0) \exp(-r / \lambda)$$
-where $\lambda$ is the length scale of the muon lateral profile.  This is the weakest assumption of
-the analytic model, but it does reasonably well if we choose a length scale appropriate for the core
-of the shower.  From Fig.~\ref{fig:eas} we choose $\lambda = 100~\rm m$ and $\lambda = 200~\rm m$ as
-benchmarks.
-
-The condition:
+as shown in Fig.~\ref{fig:muon_lateral}.  The condition:
 $$\int_0^\infty \; \Phi(r) \, 2 \pi r \, dr = N$$
 implies that:
 \begin{equation}
-\Phi(0) = \frac{N(E)}{2 \pi \lambda^2}
-\end{equation}
-and
-\begin{equation}
-\Phi(r) =  \frac{N(E)}{2 \pi \lambda^2} \; \exp(-r / \lambda)
+\Phi(0) = \frac{N(E)}{\pi \lambda^2 \, \Gamma(\xi + 1)}
 \end{equation}
 This is invertible to find an equation for the radius at which the
 density falls to $\Phi$:
 \begin{equation}
 \label{eqn:rphi}
-r(\Phi) = -\lambda \ln \left( \frac{2 \pi \lambda^2 \Phi}{N(E)} \right)
+r(\Phi) = \lambda \left( \ln \frac{\Phi(0)}{\Phi} \right)^{\xi/2}
 \end{equation}
+The resulting muon densities are presented in Fig.~\ref{fig:analytic_lateral_profile}.
 
-\subsection{Detectable Rate}
+\section{Analytic Model for Detectable Rate}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/analytic_detectable_radius.pdf}
-  \caption{Detectable radius in the analytic model (with $\lambda=100$~m) versus shower energy for
+  \caption{Detectable radius in the analytic model versus shower energy for
     thresholds of 20 and $50~{\rm muons} / {\rm m^2}$.}
   \label{fig:analytic_detectable_radius}
 \end{figure}
@@ -212,36 +226,19 @@ showers in the lab, using a local network of cell phones, is the rate
 of extensive air showers which cause the muon flux in the lab to reach
 or exceed a level detectable by the phone network.  A typical phone
 has an area times efficiency of
-$$A_{\rm eff} = 2 \times 10^{-5}~\rm m^2$$
-We define a detectable muon flux $\Phi_D$ as the density at which a
-network of $N_{\rm P}$ phones is expected to register at least one hit
-on average.  So for $N_{\rm P}=1000$, we have:
-\begin{equation}
-\Phi_{\rm D} = \frac{1}{A_{\rm eff}~N_{\rm P} } = 50~{\rm muons} / {\rm m^2}
-\end{equation}
-
-Section~\ref{sec:intensity} showed that the incident flux of cosmic rays follows a power law, and the differential
-intensity is given by
-$$ \frac{dJ}{dE} = \frac{\alpha}{\epsilon} \left( \frac{E}{\epsilon} \right)^{-\gamma} $$
-and the angle-integrated differential flux:
-$$ \frac{dF}{dE} = C \; \pi \; \frac{dJ}{dE} $$
-where we can set $C=1$ for the flat earth approximation and $C=0.92$ if we account for the Earth's
-curvature.
-
-Equation~\ref{eqn:rphi} implies that the area $A_{\rm D}$ over which there is a detectable muon flux is given by:
-$$A_{\rm D}(E) = \pi \lambda^2 \; \left( \ln \frac{2 \pi \lambda^2 \Phi_{\rm D}}{N(E)} \right)^2$$
+$$A_{\rm D}(E) = \pi \lambda^2 \; \left( \ln \frac{\Phi(0)}{\Phi_{\rm D}} \right)^{\xi}$$
 which is only valid ($A_{\rm D} > 0$) when:
-$$\Phi(0) = \frac{N(E)}{2\pi\lambda^2} > \Phi_D$$
+$$\Phi(0) = \frac{N(E)}{\pi \lambda^2 \, \Gamma(\xi + 1)} > \Phi_D$$
 which sets a minimum energy, as we shall see.  Using the power law, note that:
-$$\frac{N(E)}{\Phi_{\rm D} \, 2\pi\lambda^2}
-= \frac{\beta}{\Phi_{\rm D} \, 2\pi\lambda^2} \left( \frac{E}{\epsilon}\right)^{\eta} = \left( \frac{E}{\kappa \epsilon}\right)^{\eta}$$
+$$\frac{\Phi(0)}{\Phi_{\rm D}}
+= \frac{\beta}{\Phi_{\rm D} \, \pi \lambda^2 \, \Gamma(\xi + 1)} \left( \frac{E}{\epsilon}\right)^{\eta} = \left( \frac{E}{\kappa \epsilon}\right)^{\eta}$$
 where
 \begin{equation}
-\kappa = \left( \frac{\Phi_{\rm D} 2 \pi \lambda^2}{\beta}\right)^{1/\eta}
+\kappa = \left( \frac{\Phi_{\rm D} \, \pi \lambda^2 \, \Gamma(\xi + 1)}{\beta}\right)^{1/\eta}
 \end{equation}
 and so:
 \begin{equation}
-A_{\rm D}(E) = \pi \lambda^2 \eta^2 \; \left( \ln \frac{E}{\kappa \epsilon} \right)^2
+A_{\rm D}(E) = \pi \lambda^2 \eta^{\xi} \; \left( \ln \frac{E}{\kappa \epsilon} \right)^{\xi}
 \end{equation}
 which is only valid for $E > \kappa \epsilon$ (which you can verify is equivalent to requiring that $\Phi(0) > \Phi_{\rm D}$).
 
@@ -254,17 +251,13 @@ which is only valid for $E > \kappa \epsilon$ (which you can verify is equivalen
 
 We are interested in the quantity:
 \begin{equation}
-\frac{dN}{dE dt} = \frac{dF}{dE} \; A_{\rm D}(E) = C \pi \frac{dJ}{dE} A_{\rm D}(E)
-\end{equation}
-Plugging in the results above we obtain:
-\begin{equation}
-\frac{dN}{dE \, dt} = C \frac{\alpha}{\epsilon} \, (\pi \lambda \eta)^2 \, \left( \frac{E}{\epsilon}\right)^{-\gamma}
-\left( \ln \frac{E}{\kappa \epsilon}\right)^2
+\frac{dN}{dE \, dt} = C \frac{\alpha}{\epsilon} \, \pi^2 \lambda^2 \eta^{\xi} \, \left( \frac{E}{\epsilon}\right)^{-\gamma}
+\left( \ln \frac{E}{\kappa \epsilon}\right)^{\xi}
 \end{equation}
 which we can integrate from $E=\kappa \epsilon$ to $\infty$ and obtain our main result:
 \begin{equation}
-  \frac{dN}{dt} = C \alpha \, (\pi \lambda \eta)^2 \kappa^{1-\gamma} \,
-  \frac{2}{(\gamma - 1)^3}
+  \frac{dN}{dt} = C \alpha \, \pi^2 \lambda^2 \eta^{\xi} \kappa^{1-\gamma} \,
+  \frac{\Gamma(\xi + 1)}{(\gamma - 1)^{\xi + 1}}
 \end{equation}
 The predictions of the analytic model are presented in Fig.~\ref{fig:analytic_rate}.
 
@@ -403,16 +396,6 @@ due to thinning weights making the local density spuriously large.  The latest s
 thinning.  The sample used in this analysis contains 9,175 vertical showers, about 100 at each of 92
 logarithmically spaced energies from $10^{14}$ to $3.3 \times 10^{19}$~eV.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_number.pdf}
-  \caption{Muon number per shower from CORSIKA (aaa\_muons).}
-  \label{fig:muon_number}
-\end{figure}
-
-The number of muons versus the shower energy is presented in Fig.~\ref{fig:muon_number}. The power
-law fit (linear in log-log) to this distribution is used by the analytic model and the
-parameterized Monte Carlo.
 
 \begin{figure}[htbp]
   \centering
@@ -424,12 +407,20 @@ parameterized Monte Carlo.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\textwidth]{../analysis/pdf/corsika_contributing_energies.pdf}
-  \caption{Contributing shower energies at $\Phi_D = 50$, CORSIKA against the analytic model (corsika\_rate).}
+  \caption{Contributing shower energies at $\Phi_D = 50$, CORSIKA against the parameterized Monte Carlo and the analytic model (zzz\_compare).}
   \label{fig:corsika_contributing_energies}
 \end{figure}
 
 The CORSIKA showers are weighted (for each energy bin) to the power law, as shown in
 Fig.~\ref{fig:corsika_weights}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../analysis/pdf/muon_detectable_area.pdf}
+  \caption{Detectable area at $\Phi_D = 50$ and $20$:  CORSIKA (median density per energy) against the
+    stretched exponential (aaa\_muons).}
+  \label{fig:muon_detectable_area}
+\end{figure}
 
 For each shower, the weighted muon counts are binned into 20~m cells out to $\pm 1$~km from the
 core, and into 1~m cells within $\pm 40$~m of the core.  The detectable area $A_{\rm D}$ is the
@@ -450,7 +441,7 @@ possible that the latest CORSIKA sample continues to overestimate the rate due t
 \begin{table}[htbp]
   \centering
   \input{../analysis/tex/model.tex}
-  \caption{Model parameters, from model.yaml and nmuons.yaml (full\_analytic).}
+  \caption{Model parameters, from model.yaml and muons.yaml (full\_analytic).}
   \label{tab:model}
 \end{table}
 

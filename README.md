@@ -20,11 +20,12 @@ Run by `make` in this order (alphabetical), each from its own directory:
 
 | Notebook | What it does |
 |---|---|
-| `analysis/aaa_muons.ipynb` | Muon number per shower from CORSIKA, and the power-law fit N(E) = beta (E / epsilon)^eta;  writes `nmuons.yaml`, which `model.py` reads, so it runs first. |
+| `analysis/aaa_muons.ipynb` | The muon model, fit to the CORSIKA showers:  the muon number N(E) = beta (E / epsilon)^eta, its fluctuations (sigma_a, sigma_b), and the stretched exponential lateral profile (lambda, xi);  the detectable area against the model;  writes `muons.yaml`, which `model.py` reads, so it runs first. |
 | `analysis/corsika_rate.ipynb` | The detectable shower rate from the CORSIKA showers' detectable areas, against the analytic model;  the contributing energies. |
-| `analysis/full_analytic.ipynb` | The analytic model:  spectrum against the measured data (`crdb_spectrum.yaml`), muon number against CORSIKA, the exponential lateral profile, the detectable radius and rate;  writes `tex/model.tex`. |
-| `analysis/shower_toy.ipynb` | The parameterized Monte Carlo ("the toy") of the detectable rate:  detectable area per energy, contributing energies and rate, against the analytic model. |
+| `analysis/full_analytic.ipynb` | The analytic model:  spectrum against the measured data (`crdb_spectrum.yaml`), muon number against CORSIKA, the stretched exponential lateral profile, the detectable radius and rate;  writes `tex/model.tex`. |
+| `analysis/shower_toy.ipynb` | The parameterized Monte Carlo ("the toy") of the detectable rate:  detectable area per energy, contributing energies and rate, against the analytic model |
 | `analysis/tagging_analytic.ipynb` | Tagging with exact binomial probabilities:  phones alone, taggers, phones read out at the tags, and the significance;  writes `tex/tagging_summary_50.tex`. |
+| `analysis/zzz_compare.ipynb` | Presentation only, run last:  comparisons across the notebooks above, from what they write to `analysis/results/` (not in git);  draws the contributing energies (CORSIKA, the parameterized Monte Carlo, the analytic model). |
 | `showers/corsika_showers.ipynb` | Sanity checks of the shower table (no saved figures). |
 
 ## Building
