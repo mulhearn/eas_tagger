@@ -6,5 +6,4 @@ pushes.  When a piece here is ready, Michael reduces it to what he wants and it 
 
 | Path | What |
 |---|---|
-| `studies/` | `cell_size_study.py`:  the detectable area against the cell size, from the fine grid re-binned into 3, 9 and 27 m cells and from the 20 m grid (2026-10-23;  usage in its docstring), on the quick set `finecore_small.txt` (11 showers per energy of the retired finecore_complete). |
 | `docs/` | `core_binning.tex`, the one-page proposal for the fine core grid (2026-10-14, the binning Daniel used);  `python figs/core_binning.py` makes its figure, then `pdflatex core_binning.tex`, from `docs/`. |
